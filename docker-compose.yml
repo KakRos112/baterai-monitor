@@ -1,0 +1,36 @@
+services:
+  baterai-monitor:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: baterai-monitor
+    restart: unless-stopped
+    networks:
+      battery_network:
+        ipv4_address: 172.19.1.10
+      default:
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=false
+      - TZ=Asia/Jakarta
+    volumes:
+      - baterai_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  baterai_data:
+    driver: local
+
+networks:
+  battery_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.1.0/24

@@ -1,0 +1,19 @@
+{
+  "period_start": "2025-09-14 06:00:00",
+  "period_end": "2025-09-15 05:59:59",
+  "timezone": "Asia/Jakarta",
+  "rate_per_kwh": 1550,
+  "readings_count": 1122,
+  "energy_kwh_start": 12.56,
+  "energy_kwh_end": 12.84,
+  "total_energy_kwh": 0.28,
+  "estimated_revenue_rp": 434.0,
+  "min_voltage": 49.55,
+  "max_voltage": 49.87,
+  "min_current": 7.12,
+  "max_current": 10.87,
+  "min_power": 353.3,
+  "max_power": 538.7,
+  "avg_power": 399.02,
+  "generated_at": "2025-09-14 18:48:43"
+}
